@@ -377,78 +377,49 @@ DateTime firstPaymentDate =
 DateTime finalPaymentDate =
     applicationDate.AddMonths(durationMonths);
 
-decimal scheduleOpeningBalance = requestedAmount;
-
 decimal scheduleTotalInterest = 0m;
 decimal scheduleTotalPayments = 0m;
+decimal scheduleOpeningBalance = requestedAmount;
 
-if (isApproved)
+for (int month = 1; month <= durationMonths; month++)
 {
+    decimal openingBalance = scheduleOpeningBalance;
 
-    Console.WriteLine();
-    Console.WriteLine("MONTHLY REPAYMENT SCHEDULE");
+    decimal interest = Math.Round(
+        openingBalance * monthlyRate,
+        2,
+        MidpointRounding.AwayFromZero);
 
-    Console.WriteLine(
-        "No. Due Date    Opening Balance    Payment    Interest    Principal    Closing Balance");
+    decimal payment = reducingInstallment;
 
-    for (int month = 1; month <= durationMonths; month++)
+    if (month == durationMonths)
     {
-        DateTime dueDate =
-            applicationDate.AddMonths(month);
-
-        decimal openingBalance = scheduleOpeningBalance;
-
-        decimal interest =
-            Math.Round(
-                openingBalance * monthlyRate,
-                2,
-                MidpointRounding.AwayFromZero);
-
-        decimal payment = reducingInstallment;
-
-        if (month == durationMonths)
-        {
-            payment = openingBalance + interest;
-
-            payment = Math.Round(
-                payment,
-                2,
-                MidpointRounding.AwayFromZero);
-        }
-
-        decimal principal = payment - interest;
-
-        decimal closingBalance = openingBalance - principal;
-
-        closingBalance = Math.Round(
-            closingBalance,
+        payment = Math.Round(
+            openingBalance + interest,
             2,
             MidpointRounding.AwayFromZero);
-
-        if (month == durationMonths)
-        {
-            closingBalance = 0m;
-            principal = openingBalance;
-            payment = principal + interest;
-        }
-
-        Console.WriteLine(
-            $"{month,3} " +
-            $"{dueDate:dd/MM/yyyy} " +
-            $"{openingBalance,16:N2} " +
-            $"{payment,12:N2} " +
-            $"{interest,11:N2} " +
-            $"{principal,12:N2} " +
-            $"{closingBalance,16:N2}");
-
-        scheduleTotalInterest += interest;
-        scheduleTotalPayments += payment;
-
-        scheduleOpeningBalance = closingBalance;
     }
 
-    reducingTotalInterest = scheduleTotalInterest;
+    decimal principal = payment - interest;
 
-    reducingTotalRepayment = scheduleTotalPayments;
+    decimal closingBalance = openingBalance - principal;
 
+    closingBalance = Math.Round(
+        closingBalance,
+        2,
+        MidpointRounding.AwayFromZero);
+
+    if (month == durationMonths)
+    {
+        principal = openingBalance;
+        closingBalance = 0m;
+    }
+
+    scheduleTotalInterest += interest;
+    scheduleTotalPayments += payment;
+
+    scheduleOpeningBalance = closingBalance;
 }
+
+reducingTotalInterest = scheduleTotalInterest;
+reducingTotalRepayment = scheduleTotalPayments;

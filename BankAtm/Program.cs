@@ -17,6 +17,10 @@ decimal totalWithdrawn = 0m;
 int notes200 = 20;
 int notes100 = 30;
 
+const decimal depositLimit = 20000m;
+
+decimal totalDeposited = 0m;
+
 Console.WriteLine("================================");
 Console.WriteLine("          BANK ATM");
 Console.WriteLine("================================");
@@ -135,7 +139,6 @@ else
                         break;
                     }
 
-                    // Commit the transaction only after all validations.
 
                     balance -= amount;
                     totalWithdrawn += amount;

@@ -423,3 +423,47 @@ for (int month = 1; month <= durationMonths; month++)
 
 reducingTotalInterest = scheduleTotalInterest;
 reducingTotalRepayment = scheduleTotalPayments;
+
+Console.WriteLine();
+Console.WriteLine(new string('=', 80));
+
+Console.WriteLine(
+    "             SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+
+Console.WriteLine(new string('=', 80));
+
+Console.WriteLine(
+    $"Customer Reference                    : {customerReference}");
+
+Console.WriteLine(
+    $"Application Date                      : {applicationDate:dd/MM/yyyy}");
+
+Console.WriteLine(new string('-', 80));
+
+Console.WriteLine("CUSTOMER PROFILE");
+
+Console.WriteLine($"Full Name                             : {fullName}");
+Console.WriteLine($"National ID                            : {maskedNationalId}");
+Console.WriteLine($"Email                                  : {email}");
+Console.WriteLine($"Email Provider                         : {emailProvider}");
+Console.WriteLine($"Date of Birth                          : {dateOfBirth:dd/MM/yyyy}");
+Console.WriteLine($"Age                                    : {age} years");
+
+Console.WriteLine(
+    $"Employment Start Date                 : {employmentStartDate:dd/MM/yyyy}");
+
+Console.WriteLine(
+    $"Employment Duration                   : {employmentMonths} months");
+
+Console.WriteLine(new string('-', 80));
+
+Console.WriteLine("REQUESTED FINANCING");
+
+Console.WriteLine(
+    $"Financing Amount                      : {requestedAmount:N2} EGP");
+
+Console.WriteLine(
+    $"Financing Duration                    : {durationMonths} months");
+
+Console.WriteLine(
+    $"Annual Interest Rate                  : {annualInterestRate:N2}%");

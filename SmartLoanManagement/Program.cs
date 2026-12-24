@@ -2,7 +2,7 @@
 using System.Text;
 
 Console.WriteLine(new string('=', 80));
-Console.WriteLine("       SMART LOAN MANAGEMENT SYSTEM");
+Console.WriteLine($"{new string(' ', (80 - "SMART LOAN MANAGEMENT SYSTEM".Length) / 2)}SMART LOAN MANAGEMENT SYSTEM");
 Console.WriteLine(new string('=', 80));
 
 Console.Write("Application Date (DD/MM/YYYY): ");
@@ -436,7 +436,7 @@ Console.WriteLine();
 Console.WriteLine(new string('=', 80));
 
 Console.WriteLine(
-    "             SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+    $"{new string(' ', (80 - "SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT".Length) / 2)}SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
 
 Console.WriteLine(new string('=', 80));
 
@@ -448,7 +448,8 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine("CUSTOMER PROFILE");
+Console.WriteLine(
+    $"{new string(' ', (80 - "CUSTOMER PROFILE".Length) / 2)}CUSTOMER PROFILE");
 
 Console.WriteLine($"Full Name                             : {fullName}");
 Console.WriteLine($"National ID                            : {maskedNationalId}");
@@ -465,7 +466,8 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine("REQUESTED FINANCING");
+Console.WriteLine(
+    $"{new string(' ', (80 - "REQUESTED FINANCING".Length) / 2)}REQUESTED FINANCING");
 
 Console.WriteLine(
     $"Financing Amount                      : {requestedAmount:N2} EGP");
@@ -478,7 +480,8 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine("FINANCIAL POSITION");
+Console.WriteLine(
+    $"{new string(' ', (80 - "FINANCIAL POSITION".Length) / 2)}FINANCIAL POSITION");
 
 Console.WriteLine(
     $"Monthly Net Income                    : {monthlyIncome:N2} EGP");
@@ -506,7 +509,8 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine("FINANCING PLANS COMPARISON");
+Console.WriteLine(
+    $"{new string(' ', (80 - "FINANCING PLANS COMPARISON".Length) / 2)}FINANCING PLANS COMPARISON");
 
 Console.WriteLine(
     $"{"EGP",-30} {"Flat Interest",18} {"Reducing Balance",20} {"Difference",15}");
@@ -527,7 +531,8 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine("RISK AND ELIGIBILITY");
+Console.WriteLine(
+    $"{new string(' ', (80 - "RISK AND ELIGIBILITY".Length) / 2)}RISK AND ELIGIBILITY");
 
 Console.WriteLine(
     $"Risk Classification                   : {riskLevel}");
@@ -538,7 +543,9 @@ Console.WriteLine(
 if (!isApproved)
 {
     Console.WriteLine();
-    Console.WriteLine("REJECTION REASONS");
+
+    Console.WriteLine(
+        $"{new string(' ', (80 - "REJECTION REASONS".Length) / 2)}REJECTION REASONS");
 
     Console.Write(rejectionReasons.ToString());
 }
@@ -560,7 +567,7 @@ if (isApproved)
     Console.WriteLine(new string('-', 80));
 
     Console.WriteLine(
-        "MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+        $"{new string(' ', (80 - "MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)".Length) / 2)}MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
 
     Console.WriteLine(
         "No. Due Date       Opening Balance      Payment     Interest     Principal   Closing Balance");

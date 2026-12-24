@@ -440,77 +440,58 @@ Console.WriteLine(
 
 Console.WriteLine(new string('=', 80));
 
-Console.WriteLine(
-    $"Customer Reference                    : {customerReference}");
+Console.WriteLine($"{"Customer Reference",-38}: {customerReference}");
 
-Console.WriteLine(
-    $"Application Date                      : {applicationDate:dd/MM/yyyy}");
+Console.WriteLine($"{"Application Date",-38}: {applicationDate:dd/MM/yyyy}");
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine(
-    $"{new string(' ', (80 - "CUSTOMER PROFILE".Length) / 2)}CUSTOMER PROFILE");
+Console.WriteLine("CUSTOMER PROFILE");
 
-Console.WriteLine($"Full Name                             : {fullName}");
-Console.WriteLine($"National ID                            : {maskedNationalId}");
-Console.WriteLine($"Email                                  : {email}");
-Console.WriteLine($"Email Provider                         : {emailProvider}");
-Console.WriteLine($"Date of Birth                          : {dateOfBirth:dd/MM/yyyy}");
-Console.WriteLine($"Age                                    : {age} years");
+Console.WriteLine($"{"Full Name",-38}: {fullName}");
+Console.WriteLine($"{"National ID",-38}: {maskedNationalId}");
+Console.WriteLine($"{"Email",-38}: {email}");
+Console.WriteLine($"{"Email Provider",-38}: {emailProvider}");
+Console.WriteLine($"{"Date of Birth",-38}: {dateOfBirth:dd/MM/yyyy}");
+Console.WriteLine($"{"Age",-38}: {age} years");
 
-Console.WriteLine(
-    $"Employment Start Date                 : {employmentStartDate:dd/MM/yyyy}");
+Console.WriteLine($"{"Employment Start Date",-38}: {employmentStartDate:dd/MM/yyyy}");
 
-Console.WriteLine(
-    $"Employment Duration                   : {employmentMonths} months");
+Console.WriteLine($"{"Employment Duration",-38}: {employmentMonths} months");
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine(
-    $"{new string(' ', (80 - "REQUESTED FINANCING".Length) / 2)}REQUESTED FINANCING");
+Console.WriteLine("REQUESTED FINANCING");
 
-Console.WriteLine(
-    $"Financing Amount                      : {requestedAmount:N2} EGP");
+Console.WriteLine($"{"Financing Amount",-38}: {requestedAmount:N2} EGP");
 
-Console.WriteLine(
-    $"Financing Duration                    : {durationMonths} months");
+Console.WriteLine($"{"Financing Duration",-38}: {durationMonths} months");
 
-Console.WriteLine(
-    $"Annual Interest Rate                  : {annualInterestRate:N2}%");
+Console.WriteLine($"{"Annual Interest Rate",-38}: {annualInterestRate:N2}%");
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine(
-    $"{new string(' ', (80 - "FINANCIAL POSITION".Length) / 2)}FINANCIAL POSITION");
+Console.WriteLine("FINANCIAL POSITION");
 
-Console.WriteLine(
-    $"Monthly Net Income                    : {monthlyIncome:N2} EGP");
+Console.WriteLine($"{"Monthly Net Income",-38}: {monthlyIncome:N2} EGP");
 
-Console.WriteLine(
-    $"Monthly Living Expenses               : {monthlyExpenses:N2} EGP");
+Console.WriteLine($"{"Monthly Living Expenses",-38}: {monthlyExpenses:N2} EGP");
 
-Console.WriteLine(
-    $"Existing Monthly Debt Payments        : {existingDebt:N2} EGP");
+Console.WriteLine($"{"Existing Monthly Debt Payments",-38}: {existingDebt:N2} EGP");
 
-Console.WriteLine(
-    $"Disposable Income Before Financing    : {disposableIncome:N2} EGP");
+Console.WriteLine($"{"Disposable Income Before Financing",-38}: {disposableIncome:N2} EGP");
 
-Console.WriteLine(
-    $"Current Debt-to-Income Ratio          : {currentDTI:N2}%");
+Console.WriteLine($"{"Current Debt-to-Income Ratio",-38}: {currentDTI:N2}%");
 
-Console.WriteLine(
-    $"Total Monthly Debt After Financing    : {totalMonthlyDebt:N2} EGP");
+Console.WriteLine($"{"Total Monthly Debt After Financing",-38}: {totalMonthlyDebt:N2} EGP");
 
-Console.WriteLine(
-    $"Updated Debt-to-Income Ratio          : {updatedDTI:N2}%");
+Console.WriteLine($"{"Updated Debt-to-Income Ratio",-38}: {updatedDTI:N2}%");
 
-Console.WriteLine(
-    $"Remaining Monthly Income              : {remainingMonthlyIncome:N2} EGP");
+Console.WriteLine($"{"Remaining Monthly Income",-38}: {remainingMonthlyIncome:N2} EGP");
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine(
-    $"{new string(' ', (80 - "FINANCING PLANS COMPARISON".Length) / 2)}FINANCING PLANS COMPARISON");
+Console.WriteLine("FINANCING PLANS COMPARISON");
 
 Console.WriteLine(
     $"{"EGP",-30} {"Flat Interest",18} {"Reducing Balance",20} {"Difference",15}");
@@ -526,26 +507,20 @@ Console.WriteLine(
 
 Console.WriteLine();
 
-Console.WriteLine(
-    $"Lower Total Cost                      : {cheaperPlan}");
+Console.WriteLine($"{"Lower Total Cost",-38}: {cheaperPlan}");
 
 Console.WriteLine(new string('-', 80));
 
-Console.WriteLine(
-    $"{new string(' ', (80 - "RISK AND ELIGIBILITY".Length) / 2)}RISK AND ELIGIBILITY");
+Console.WriteLine("RISK AND ELIGIBILITY");
 
-Console.WriteLine(
-    $"Risk Classification                   : {riskLevel}");
+Console.WriteLine($"{"Risk Classification",-38}: {riskLevel}");
 
-Console.WriteLine(
-    $"Application Decision                  : {(isApproved ? "APPROVED" : "REJECTED")}");
+Console.WriteLine($"{"Application Decision",-38}: {(isApproved ? "APPROVED" : "REJECTED")}");
 
 if (!isApproved)
 {
     Console.WriteLine();
-
-    Console.WriteLine(
-        $"{new string(' ', (80 - "REJECTION REASONS".Length) / 2)}REJECTION REASONS");
+    Console.WriteLine("REJECTION REASONS");
 
     Console.Write(rejectionReasons.ToString());
 }
@@ -558,11 +533,9 @@ if (isApproved)
     DateTime finalPaymentDate =
         applicationDate.AddMonths(durationMonths);
 
-    Console.WriteLine(
-        $"First Payment Date                    : {firstPaymentDate:dd/MM/yyyy}");
+    Console.WriteLine($"{"First Payment Date",-38}: {firstPaymentDate:dd/MM/yyyy}");
 
-    Console.WriteLine(
-        $"Final Payment Date                    : {finalPaymentDate:dd/MM/yyyy}");
+    Console.WriteLine($"{"Final Payment Date",-38}: {finalPaymentDate:dd/MM/yyyy}");
 
     Console.WriteLine(new string('-', 80));
 
@@ -570,7 +543,7 @@ if (isApproved)
         $"{new string(' ', (80 - "MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)".Length) / 2)}MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
 
     Console.WriteLine(
-        "No. Due Date       Opening Balance      Payment     Interest     Principal   Closing Balance");
+        $"{"No.",3} {"Due Date",-10} {"Opening Balance",16} {"Payment",12} {"Interest",11} {"Principal",12} {"Closing Balance",16}");
 
     // Display the repayment schedule.
 

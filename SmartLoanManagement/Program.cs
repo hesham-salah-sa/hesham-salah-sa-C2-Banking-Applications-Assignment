@@ -242,3 +242,26 @@ decimal updatedDTI =
 
 decimal remainingMonthlyIncome =
     monthlyIncome - monthlyExpenses - totalMonthlyDebt;
+
+decimal flatTotalInterest =
+    requestedAmount
+- annualInterestRate
+- durationMonths
+    / 1200m;
+
+flatTotalInterest = Math.Round(
+    flatTotalInterest,
+    2,
+    MidpointRounding.AwayFromZero);
+
+decimal flatTotalRepayment =
+    requestedAmount + flatTotalInterest;
+
+decimal flatInstallment =
+    Math.Round(
+        flatTotalRepayment / durationMonths,
+        2,
+        MidpointRounding.AwayFromZero);
+
+decimal reducingTotalInterest = 0m;
+decimal reducingTotalRepayment = 0m;

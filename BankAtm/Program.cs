@@ -161,8 +161,87 @@ else
 
 
             case "3":
-                Console.WriteLine("Deposit feature coming next.");
-                break;
+                {
+                    Console.Write("Number of banknotes: ");
+
+                    string? countInput = Console.ReadLine();
+
+                    if (!int.TryParse(countInput, out int noteCount)
+                        || noteCount <= 0)
+                    {
+                        Console.WriteLine("Invalid number of banknotes.");
+                        break;
+                    }
+
+                    decimal acceptedDeposit = 0m;
+
+                    int accepted200 = 0;
+                    int accepted100 = 0;
+
+                    for (int i = 1; i <= noteCount; i++)
+                    {
+                        Console.Write($"Banknote {i}: ");
+
+                        string? noteInput = Console.ReadLine();
+
+                        if (!decimal.TryParse(noteInput, out decimal note))
+                        {
+                            Console.WriteLine("Invalid banknote. Rejected.");
+                            continue;
+                        }
+
+                        if (note != 100m && note != 200m)
+                        {
+                            Console.WriteLine("Unsupported banknote. Rejected.");
+                            continue;
+                        }
+
+                        if (acceptedDeposit + note > depositLimit)
+                        {
+                            Console.WriteLine("Deposit limit reached.");
+                            break;
+                        }
+
+                        acceptedDeposit += note;
+
+                        if (note == 200m)
+                        {
+                            accepted200++;
+                        }
+                        else
+                        {
+                            accepted100++;
+                        }
+                    }
+
+                    if (acceptedDeposit == 0m)
+                    {
+                        Console.WriteLine("No deposit was made.");
+                        break;
+                    }
+
+                    balance += acceptedDeposit;
+                    totalDeposited += acceptedDeposit;
+
+                    notes200 += accepted200;
+                    notes100 += accepted100;
+
+                    Console.WriteLine("Deposit successful.");
+                    Console.WriteLine(
+                        $"Accepted deposit: {acceptedDeposit:N2} EGP");
+
+                    Console.WriteLine(
+                        $"200 EGP notes accepted: {accepted200}");
+
+                    Console.WriteLine(
+                        $"100 EGP notes accepted: {accepted100}");
+
+                    Console.WriteLine(
+                        $"New balance: {balance:N2} EGP");
+
+                    break;
+                }
+
 
             case "4":
                 isRunning = false;

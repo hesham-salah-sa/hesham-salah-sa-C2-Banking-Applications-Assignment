@@ -265,3 +265,27 @@ decimal flatInstallment =
 
 decimal reducingTotalInterest = 0m;
 decimal reducingTotalRepayment = 0m;
+
+decimal installmentDifference =
+    Math.Abs(flatInstallment - reducingInstallment);
+
+decimal interestDifference =
+    Math.Abs(flatTotalInterest - reducingTotalInterest);
+
+decimal repaymentDifference =
+    Math.Abs(flatTotalRepayment - reducingTotalRepayment);
+
+string cheaperPlan;
+
+if (flatTotalRepayment < reducingTotalRepayment)
+{
+    cheaperPlan = "Flat Interest";
+}
+else if (reducingTotalRepayment < flatTotalRepayment)
+{
+    cheaperPlan = "Reducing Balance";
+}
+else
+{
+    cheaperPlan = "Both plans cost the same";
+}

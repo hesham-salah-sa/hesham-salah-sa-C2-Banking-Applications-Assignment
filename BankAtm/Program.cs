@@ -244,11 +244,26 @@ else
 
 
             case "4":
-                isRunning = false;
-                Console.WriteLine("Thank you for using our ATM.");
-                break;
+                {
+                    isRunning = false;
 
-            default:
+                    string balanceStatus;
+
+                    if (balance > openingBalance)
+                    {
+                        balanceStatus = "Increased";
+                    }
+                    else if (balance < openingBalance)
+                    {
+                        balanceStatus = "Decreased";
+                    }
+                    else
+                    {
+                        balanceStatus = "Unchanged";
+                    }
+                }
+
+                    default:
                 Console.WriteLine("Invalid menu choice.");
                 break;
         }

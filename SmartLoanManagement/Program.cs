@@ -227,3 +227,18 @@ reducingInstallment = Math.Round(
     reducingInstallment,
     2,
     MidpointRounding.AwayFromZero);
+
+decimal disposableIncome =
+    monthlyIncome - monthlyExpenses - existingDebt;
+
+decimal currentDTI =
+    existingDebt / monthlyIncome * 100m;
+
+decimal totalMonthlyDebt =
+    existingDebt + reducingInstallment;
+
+decimal updatedDTI =
+    totalMonthlyDebt / monthlyIncome * 100m;
+
+decimal remainingMonthlyIncome =
+    monthlyIncome - monthlyExpenses - totalMonthlyDebt;

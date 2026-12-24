@@ -72,9 +72,90 @@ else
                     $"Current Balance: {balance:N2} EGP");
                 break;
 
+
             case "2":
-                Console.WriteLine("Withdrawal feature coming next.");
-                break;
+                {
+                    Console.Write("Amount to withdraw: ");
+
+                    string? amountInput = Console.ReadLine();
+
+                    if (!decimal.TryParse(amountInput, out decimal amount))
+                    {
+                        Console.WriteLine("Invalid withdrawal amount.");
+                        break;
+                    }
+
+                    if (amount < minimumWithdrawal)
+                    {
+                        Console.WriteLine("Minimum withdrawal is 100 EGP.");
+                        break;
+                    }
+
+                    if (amount > maximumWithdrawal)
+                    {
+                        Console.WriteLine("Maximum withdrawal is 5,000 EGP.");
+                        break;
+                    }
+
+                    if (amount % 100m != 0)
+                    {
+                        Console.WriteLine(
+                            "Amount must be a multiple of 100.");
+                        break;
+                    }
+
+                    if (amount > balance)
+                    {
+                        Console.WriteLine("Insufficient account balance.");
+                        break;
+                    }
+
+                    decimal remainingLimit =
+                        dailyWithdrawalLimit - totalWithdrawn;
+
+                    if (amount > remainingLimit)
+                    {
+                        Console.WriteLine("Daily withdrawal limit exceeded.");
+                        break;
+                    }
+
+                    int required200 = (int)(amount / 200m);
+
+                    int calculated200 = Math.Min(required200, notes200);
+
+                    decimal remainingAmount =
+                        amount - calculated200 * 200m;
+
+                    int calculated100 = (int)(remainingAmount / 100m);
+
+                    if (calculated100 > notes100)
+                    {
+                        Console.WriteLine(
+                            "ATM cannot provide the exact amount.");
+                        break;
+                    }
+
+                    // Commit the transaction only after all validations.
+
+                    balance -= amount;
+                    totalWithdrawn += amount;
+
+                    notes200 -= calculated200;
+                    notes100 -= calculated100;
+
+                    Console.WriteLine("Withdrawal successful.");
+                    Console.WriteLine(
+                        $"200 EGP notes: {calculated200}");
+
+                    Console.WriteLine(
+                        $"100 EGP notes: {calculated100}");
+
+                    Console.WriteLine(
+                        $"Remaining Balance: {balance:N2} EGP");
+
+                    break;
+                }
+
 
             case "3":
                 Console.WriteLine("Deposit feature coming next.");

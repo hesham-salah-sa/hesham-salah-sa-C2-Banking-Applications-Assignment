@@ -289,3 +289,84 @@ else
 {
     cheaperPlan = "Both plans cost the same";
 }
+
+bool isApproved = true;
+
+StringBuilder rejectionReasons = new StringBuilder();
+
+
+if (age < 21 || age > 60)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Customer age must be between 21 and 60 years.");
+}
+
+if (monthlyIncome < 5000m)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Monthly net income must be at least 5,000.00 EGP.");
+}
+
+if (employmentMonths < 6)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Employment duration must be at least 6 completed months.");
+}
+
+if (durationMonths < 6 || durationMonths > 60)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Financing duration must be between 6 and 60 months.");
+}
+
+if (requestedAmount > 500000m)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Requested financing amount must not exceed 500,000.00 EGP.");
+}
+
+if (updatedDTI > 40m)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Updated debt-to-income ratio must not exceed 40.00%.");
+}
+
+if (remainingMonthlyIncome < 2000m)
+{
+    isApproved = false;
+
+    rejectionReasons.AppendLine(
+        "Remaining monthly income must be at least 2,000.00 EGP.");
+}
+
+
+string riskLevel;
+
+if (updatedDTI <= 20m)
+{
+    riskLevel = "Low Risk";
+}
+else if (updatedDTI <= 30m)
+{
+    riskLevel = "Medium Risk";
+}
+else if (updatedDTI <= 40m)
+{
+    riskLevel = "High Risk";
+}
+else
+{
+    riskLevel = "Unacceptable Risk";
+}

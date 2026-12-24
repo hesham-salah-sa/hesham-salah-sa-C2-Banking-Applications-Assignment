@@ -200,3 +200,30 @@ if (validationError != null)
 
 string customerReference =
     $"LN-{applicationDate:yyyyMMdd}-{nationalId.Substring(10, 4)}";
+
+decimal monthlyRate =
+    annualInterestRate / 1200m;
+
+decimal reducingInstallment;
+
+if (monthlyRate == 0m)
+{
+    reducingInstallment =
+        requestedAmount / durationMonths;
+}
+else
+{
+    decimal factor =
+        (decimal)Math.Pow(
+            (double)(1m + monthlyRate),
+            durationMonths);
+
+    reducingInstallment =
+        requestedAmount * monthlyRate * factor
+        / (factor - 1m);
+}
+
+reducingInstallment = Math.Round(
+    reducingInstallment,
+    2,
+    MidpointRounding.AwayFromZero);

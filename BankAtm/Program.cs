@@ -8,6 +8,15 @@ const decimal openingBalance = 15000m;
 
 decimal balance = openingBalance;
 
+const decimal minimumWithdrawal = 100m;
+const decimal maximumWithdrawal = 5000m;
+const decimal dailyWithdrawalLimit = 10000m;
+
+decimal totalWithdrawn = 0m;
+
+int notes200 = 20;
+int notes100 = 30;
+
 Console.WriteLine("================================");
 Console.WriteLine("          BANK ATM");
 Console.WriteLine("================================");

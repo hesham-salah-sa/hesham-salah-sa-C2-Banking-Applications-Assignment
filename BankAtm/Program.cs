@@ -39,5 +39,46 @@ if (!isAuthenticated)
 }
 else
 {
-    Console.WriteLine("Welcome to the ATM.");
+    bool isRunning = true;
+
+    while (isRunning)
+    {
+        Console.WriteLine();
+        Console.WriteLine("================================");
+        Console.WriteLine("           ATM MENU");
+        Console.WriteLine("================================");
+        Console.WriteLine("1. Check Balance");
+        Console.WriteLine("2. Withdraw Cash");
+        Console.WriteLine("3. Deposit Cash");
+        Console.WriteLine("4. Exit");
+
+        Console.Write("Choose: ");
+
+        string? choice = Console.ReadLine();
+
+        switch (choice)
+        {
+            case "1":
+                Console.WriteLine(
+                    $"Current Balance: {balance:N2} EGP");
+                break;
+
+            case "2":
+                Console.WriteLine("Withdrawal feature coming next.");
+                break;
+
+            case "3":
+                Console.WriteLine("Deposit feature coming next.");
+                break;
+
+            case "4":
+                isRunning = false;
+                Console.WriteLine("Thank you for using our ATM.");
+                break;
+
+            default:
+                Console.WriteLine("Invalid menu choice.");
+                break;
+        }
+    }
 }

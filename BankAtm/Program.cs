@@ -4,6 +4,10 @@ const int maxAttempts = 3;
 int attemptsLeft = maxAttempts;
 bool isAuthenticated = false;
 
+const decimal openingBalance = 15000m;
+
+decimal balance = openingBalance;
+
 Console.WriteLine("================================");
 Console.WriteLine("          BANK ATM");
 Console.WriteLine("================================");

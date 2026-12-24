@@ -370,3 +370,85 @@ else
 {
     riskLevel = "Unacceptable Risk";
 }
+
+DateTime firstPaymentDate =
+    applicationDate.AddMonths(1);
+
+DateTime finalPaymentDate =
+    applicationDate.AddMonths(durationMonths);
+
+decimal scheduleOpeningBalance = requestedAmount;
+
+decimal scheduleTotalInterest = 0m;
+decimal scheduleTotalPayments = 0m;
+
+if (isApproved)
+{
+
+    Console.WriteLine();
+    Console.WriteLine("MONTHLY REPAYMENT SCHEDULE");
+
+    Console.WriteLine(
+        "No. Due Date    Opening Balance    Payment    Interest    Principal    Closing Balance");
+
+    for (int month = 1; month <= durationMonths; month++)
+    {
+        DateTime dueDate =
+            applicationDate.AddMonths(month);
+
+        decimal openingBalance = scheduleOpeningBalance;
+
+        decimal interest =
+            Math.Round(
+                openingBalance * monthlyRate,
+                2,
+                MidpointRounding.AwayFromZero);
+
+        decimal payment = reducingInstallment;
+
+        if (month == durationMonths)
+        {
+            payment = openingBalance + interest;
+
+            payment = Math.Round(
+                payment,
+                2,
+                MidpointRounding.AwayFromZero);
+        }
+
+        decimal principal = payment - interest;
+
+        decimal closingBalance = openingBalance - principal;
+
+        closingBalance = Math.Round(
+            closingBalance,
+            2,
+            MidpointRounding.AwayFromZero);
+
+        if (month == durationMonths)
+        {
+            closingBalance = 0m;
+            principal = openingBalance;
+            payment = principal + interest;
+        }
+
+        Console.WriteLine(
+            $"{month,3} " +
+            $"{dueDate:dd/MM/yyyy} " +
+            $"{openingBalance,16:N2} " +
+            $"{payment,12:N2} " +
+            $"{interest,11:N2} " +
+            $"{principal,12:N2} " +
+            $"{closingBalance,16:N2}");
+
+        scheduleTotalInterest += interest;
+        scheduleTotalPayments += payment;
+
+        scheduleOpeningBalance = closingBalance;
+    }
+
+    reducingTotalInterest = scheduleTotalInterest;
+
+    reducingTotalRepayment = scheduleTotalPayments;
+
+}

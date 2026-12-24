@@ -467,3 +467,54 @@ Console.WriteLine(
 
 Console.WriteLine(
     $"Annual Interest Rate                  : {annualInterestRate:N2}%");
+
+Console.WriteLine(new string('-', 80));
+
+
+Console.WriteLine("FINANCIAL POSITION");
+
+Console.WriteLine(
+    $"Monthly Net Income                    : {monthlyIncome:N2} EGP");
+
+Console.WriteLine(
+    $"Monthly Living Expenses               : {monthlyExpenses:N2} EGP");
+
+Console.WriteLine(
+    $"Existing Monthly Debt Payments        : {existingDebt:N2} EGP");
+
+Console.WriteLine(
+    $"Disposable Income Before Financing    : {disposableIncome:N2} EGP");
+
+Console.WriteLine(
+    $"Current Debt-to-Income Ratio          : {currentDTI:N2}%");
+
+Console.WriteLine(
+    $"Total Monthly Debt After Financing    : {totalMonthlyDebt:N2} EGP");
+
+Console.WriteLine(
+    $"Updated Debt-to-Income Ratio          : {updatedDTI:N2}%");
+
+Console.WriteLine(
+    $"Remaining Monthly Income              : {remainingMonthlyIncome:N2} EGP");
+
+Console.WriteLine(new string('-', 80));
+
+
+Console.WriteLine("FINANCING PLANS COMPARISON");
+
+Console.WriteLine(
+    $"{"EGP",-30} {"Flat Interest",18} {"Reducing Balance",20} {"Difference",15}");
+
+Console.WriteLine(
+    $"{"Monthly Installment",-30} {flatInstallment,18:N2} {reducingInstallment,20:N2} {installmentDifference,15:N2}");
+
+Console.WriteLine(
+    $"{"Total Interest",-30} {flatTotalInterest,18:N2} {reducingTotalInterest,20:N2} {interestDifference,15:N2}");
+
+Console.WriteLine(
+    $"{"Total Repayment",-30} {flatTotalRepayment,18:N2} {reducingTotalRepayment,20:N2} {repaymentDifference,15:N2}");
+
+Console.WriteLine();
+
+Console.WriteLine(
+    $"Lower Total Cost                      : {cheaperPlan}");

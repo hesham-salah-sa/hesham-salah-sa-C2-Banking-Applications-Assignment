@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Text;
 
-Console.WriteLine("==============================================");
+Console.WriteLine(new string('=', 80));
 Console.WriteLine("       SMART LOAN MANAGEMENT SYSTEM");
-Console.WriteLine("==============================================");
+Console.WriteLine(new string('=', 80));
 
 Console.Write("Application Date (DD/MM/YYYY): ");
 DateTime applicationDate =
@@ -59,10 +59,11 @@ Console.Write("Annual Interest Rate (%): ");
 decimal annualInterestRate =
     decimal.Parse(Console.ReadLine()!);
 
+// Normalize customer information.
+
 fullName = fullName.Trim();
 
 string normalizedName = "";
-
 bool capitalizeNext = true;
 
 foreach (char character in fullName.ToLower())
@@ -84,7 +85,6 @@ foreach (char character in fullName.ToLower())
 }
 
 fullName = normalizedName;
-
 email = email.Trim().ToLower();
 
 int atIndex = email.LastIndexOf('@');
@@ -92,9 +92,7 @@ int atIndex = email.LastIndexOf('@');
 string emailProvider =
     email.Substring(atIndex + 1);
 
-string maskedNationalId =
-    "**********" +
-    nationalId.Substring(nationalId.Length - 4);
+// Calculate customer age.
 
 int age =
     applicationDate.Year - dateOfBirth.Year;
@@ -106,15 +104,19 @@ if (applicationDate.Month < dateOfBirth.Month ||
     age--;
 }
 
+// Calculate completed employment months.
+
 int employmentMonths =
     (applicationDate.Year - employmentStartDate.Year) * 12
     + applicationDate.Month
-- employmentStartDate.Month;
+    - employmentStartDate.Month;
 
 if (applicationDate.Day < employmentStartDate.Day)
 {
     employmentMonths--;
 }
+
+// Validate customer information.
 
 string? validationError = null;
 
@@ -198,11 +200,21 @@ if (validationError != null)
     return;
 }
 
+// Generate customer reference and mask National ID.
+
 string customerReference =
     $"LN-{applicationDate:yyyyMMdd}-{nationalId.Substring(10, 4)}";
 
+string maskedNationalId =
+    "**********" +
+    nationalId.Substring(nationalId.Length - 4);
+
+// Calculate monthly interest rate.
+
 decimal monthlyRate =
     annualInterestRate / 1200m;
+
+// Calculate reducing balance installment.
 
 decimal reducingInstallment;
 
@@ -228,6 +240,8 @@ reducingInstallment = Math.Round(
     2,
     MidpointRounding.AwayFromZero);
 
+// Calculate financial position.
+
 decimal disposableIncome =
     monthlyIncome - monthlyExpenses - existingDebt;
 
@@ -243,10 +257,10 @@ decimal updatedDTI =
 decimal remainingMonthlyIncome =
     monthlyIncome - monthlyExpenses - totalMonthlyDebt;
 
+// Calculate flat interest plan.
+
 decimal flatTotalInterest =
-    requestedAmount
-- annualInterestRate
-- durationMonths
+    requestedAmount * annualInterestRate * durationMonths
     / 1200m;
 
 flatTotalInterest = Math.Round(
@@ -263,8 +277,51 @@ decimal flatInstallment =
         2,
         MidpointRounding.AwayFromZero);
 
+// Calculate reducing balance repayment totals.
+
 decimal reducingTotalInterest = 0m;
 decimal reducingTotalRepayment = 0m;
+decimal scheduleOpeningBalance = requestedAmount;
+
+for (int month = 1; month <= durationMonths; month++)
+{
+    decimal openingBalance = scheduleOpeningBalance;
+
+    decimal interest = Math.Round(
+        openingBalance * monthlyRate,
+        2,
+        MidpointRounding.AwayFromZero);
+
+    decimal payment = reducingInstallment;
+
+    if (month == durationMonths)
+    {
+        payment = Math.Round(
+            openingBalance + interest,
+            2,
+            MidpointRounding.AwayFromZero);
+    }
+
+    decimal principal = payment - interest;
+
+    decimal closingBalance = Math.Round(
+        openingBalance - principal,
+        2,
+        MidpointRounding.AwayFromZero);
+
+    if (month == durationMonths)
+    {
+        principal = openingBalance;
+        closingBalance = 0m;
+    }
+
+    reducingTotalInterest += interest;
+    reducingTotalRepayment += payment;
+
+    scheduleOpeningBalance = closingBalance;
+}
+
+// Compare the two financing plans.
 
 decimal installmentDifference =
     Math.Abs(flatInstallment - reducingInstallment);
@@ -290,10 +347,11 @@ else
     cheaperPlan = "Both plans cost the same";
 }
 
+// Assess application eligibility.
+
 bool isApproved = true;
 
 StringBuilder rejectionReasons = new StringBuilder();
-
 
 if (age < 21 || age > 60)
 {
@@ -351,6 +409,7 @@ if (remainingMonthlyIncome < 2000m)
         "Remaining monthly income must be at least 2,000.00 EGP.");
 }
 
+// Determine risk classification.
 
 string riskLevel;
 
@@ -371,58 +430,7 @@ else
     riskLevel = "Unacceptable Risk";
 }
 
-DateTime firstPaymentDate =
-    applicationDate.AddMonths(1);
-
-DateTime finalPaymentDate =
-    applicationDate.AddMonths(durationMonths);
-
-decimal scheduleTotalInterest = 0m;
-decimal scheduleTotalPayments = 0m;
-decimal scheduleOpeningBalance = requestedAmount;
-
-for (int month = 1; month <= durationMonths; month++)
-{
-    decimal openingBalance = scheduleOpeningBalance;
-
-    decimal interest = Math.Round(
-        openingBalance * monthlyRate,
-        2,
-        MidpointRounding.AwayFromZero);
-
-    decimal payment = reducingInstallment;
-
-    if (month == durationMonths)
-    {
-        payment = Math.Round(
-            openingBalance + interest,
-            2,
-            MidpointRounding.AwayFromZero);
-    }
-
-    decimal principal = payment - interest;
-
-    decimal closingBalance = openingBalance - principal;
-
-    closingBalance = Math.Round(
-        closingBalance,
-        2,
-        MidpointRounding.AwayFromZero);
-
-    if (month == durationMonths)
-    {
-        principal = openingBalance;
-        closingBalance = 0m;
-    }
-
-    scheduleTotalInterest += interest;
-    scheduleTotalPayments += payment;
-
-    scheduleOpeningBalance = closingBalance;
-}
-
-reducingTotalInterest = scheduleTotalInterest;
-reducingTotalRepayment = scheduleTotalPayments;
+// Display financing report.
 
 Console.WriteLine();
 Console.WriteLine(new string('=', 80));
@@ -470,7 +478,6 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-
 Console.WriteLine("FINANCIAL POSITION");
 
 Console.WriteLine(
@@ -499,7 +506,6 @@ Console.WriteLine(
 
 Console.WriteLine(new string('-', 80));
 
-
 Console.WriteLine("FINANCING PLANS COMPARISON");
 
 Console.WriteLine(
@@ -518,3 +524,97 @@ Console.WriteLine();
 
 Console.WriteLine(
     $"Lower Total Cost                      : {cheaperPlan}");
+
+Console.WriteLine(new string('-', 80));
+
+Console.WriteLine("RISK AND ELIGIBILITY");
+
+Console.WriteLine(
+    $"Risk Classification                   : {riskLevel}");
+
+Console.WriteLine(
+    $"Application Decision                  : {(isApproved ? "APPROVED" : "REJECTED")}");
+
+if (!isApproved)
+{
+    Console.WriteLine();
+    Console.WriteLine("REJECTION REASONS");
+
+    Console.Write(rejectionReasons.ToString());
+}
+
+if (isApproved)
+{
+    DateTime firstPaymentDate =
+        applicationDate.AddMonths(1);
+
+    DateTime finalPaymentDate =
+        applicationDate.AddMonths(durationMonths);
+
+    Console.WriteLine(
+        $"First Payment Date                    : {firstPaymentDate:dd/MM/yyyy}");
+
+    Console.WriteLine(
+        $"Final Payment Date                    : {finalPaymentDate:dd/MM/yyyy}");
+
+    Console.WriteLine(new string('-', 80));
+
+    Console.WriteLine(
+        "MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+
+    Console.WriteLine(
+        "No. Due Date       Opening Balance      Payment     Interest     Principal   Closing Balance");
+
+    // Display the repayment schedule.
+
+    decimal displayOpeningBalance = requestedAmount;
+
+    for (int month = 1; month <= durationMonths; month++)
+    {
+        DateTime dueDate =
+            applicationDate.AddMonths(month);
+
+        decimal openingBalance = displayOpeningBalance;
+
+        decimal interest = Math.Round(
+            openingBalance * monthlyRate,
+            2,
+            MidpointRounding.AwayFromZero);
+
+        decimal payment = reducingInstallment;
+
+        if (month == durationMonths)
+        {
+            payment = Math.Round(
+                openingBalance + interest,
+                2,
+                MidpointRounding.AwayFromZero);
+        }
+
+        decimal principal = payment - interest;
+
+        decimal closingBalance = Math.Round(
+            openingBalance - principal,
+            2,
+            MidpointRounding.AwayFromZero);
+
+        if (month == durationMonths)
+        {
+            principal = openingBalance;
+            closingBalance = 0m;
+        }
+
+        Console.WriteLine(
+            $"{month,3} " +
+            $"{dueDate:dd/MM/yyyy} " +
+            $"{openingBalance,16:N2} " +
+            $"{payment,12:N2} " +
+            $"{interest,11:N2} " +
+            $"{principal,12:N2} " +
+            $"{closingBalance,16:N2}");
+
+        displayOpeningBalance = closingBalance;
+    }
+}
+
+Console.WriteLine(new string('=', 80));

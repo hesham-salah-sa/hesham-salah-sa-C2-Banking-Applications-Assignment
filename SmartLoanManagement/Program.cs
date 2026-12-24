@@ -116,3 +116,87 @@ if (applicationDate.Day < employmentStartDate.Day)
     employmentMonths--;
 }
 
+string? validationError = null;
+
+if (nationalId.Length != 14)
+{
+    validationError =
+        "Error: National identification number must contain exactly 14 digits.";
+}
+else
+{
+    foreach (char digit in nationalId)
+    {
+        if (!char.IsDigit(digit))
+        {
+            validationError =
+                "Error: National identification number must contain exactly 14 digits.";
+            break;
+        }
+    }
+}
+
+if (validationError == null && dateOfBirth > applicationDate)
+{
+    validationError =
+        "Error: Date of birth cannot be in the future.";
+}
+
+if (validationError == null &&
+    employmentStartDate > applicationDate)
+{
+    validationError =
+        "Error: Employment start date cannot be in the future.";
+}
+
+if (validationError == null &&
+    employmentStartDate < dateOfBirth)
+{
+    validationError =
+        "Error: Employment start date cannot be earlier than the date of birth.";
+}
+
+if (validationError == null && monthlyIncome <= 0)
+{
+    validationError =
+        "Error: Monthly net income must be greater than zero.";
+}
+
+if (validationError == null && monthlyExpenses < 0)
+{
+    validationError =
+        "Error: Monthly living expenses cannot be negative.";
+}
+
+if (validationError == null && existingDebt < 0)
+{
+    validationError =
+        "Error: Existing monthly debt payments cannot be negative.";
+}
+
+if (validationError == null && requestedAmount <= 0)
+{
+    validationError =
+        "Error: Requested financing amount must be greater than zero.";
+}
+
+if (validationError == null && durationMonths <= 0)
+{
+    validationError =
+        "Error: Financing duration must be greater than zero.";
+}
+
+if (validationError == null && annualInterestRate < 0)
+{
+    validationError =
+        "Error: Annual interest rate cannot be negative.";
+}
+
+if (validationError != null)
+{
+    Console.WriteLine(validationError);
+    return;
+}
+
+string customerReference =
+    $"LN-{applicationDate:yyyyMMdd}-{nationalId.Substring(10, 4)}";
